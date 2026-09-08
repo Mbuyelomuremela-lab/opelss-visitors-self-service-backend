@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model visitors {
+  id               Int      @id @default(autoincrement())
+  visitor_name     String   @db.VarChar(120)
+  category         String   @db.VarChar(100)
+  purpose          String
+  visit_date       DateTime @db.Date
+  lab_id           Int
+  student_number   String?  @db.VarChar(8)
+  cellphone_number String?  @db.VarChar(20)
+  labs             labs     @relation(fields: [lab_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model activity_logs {
+  id           Int      @id @default(autoincrement())
+  user_id      Int?
+  actor_name   String   @db.VarChar(120)
+  actor_role   String   @db.VarChar(50)
+  action       String   @db.VarChar(20)
+  entity_type  String   @db.VarChar(50)
+  entity_id    Int?
+  entity_label String?  @db.VarChar(255)
+  timestamp    DateTime @db.Timestamp(6)
+  users        users?   @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model alembic_version {
+  version_num String @id(map: "alembic_version_pkc") @db.VarChar(32)
+}
+
+model announcements {
+  id              Int       @id @default(autoincrement())
+  title           String    @db.VarChar(200)
+  message         String
+  poster_filename String?   @db.VarChar(255)
+  created_by      Int
+  created_at      DateTime? @db.Timestamp(6)
+  expiry_date     DateTime  @db.Date
+  users           users     @relation(fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model assets {
+  id                Int     @id @default(autoincrement())
+  asset_name        String  @db.VarChar(120)
+  category          String  @db.VarChar(100)
+  serial_number     String  @unique @db.VarChar(120)
+  status            String  @db.VarChar(50)
+  lab_id            Int
+  created_by        Int
+  fault_description String?
+  users             users   @relation(fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  labs              labs    @relation(fields: [lab_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model attendance_audits {
+  id              Int             @id @default(autoincrement())
+  attendance_id   Int
+  changed_by      Int
+  old_values      Json?           @db.Json
+  new_values      Json?           @db.Json
+  timestamp       DateTime?       @db.Timestamp(6)
+  attendance_logs attendance_logs @relation(fields: [attendance_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users           users           @relation(fields: [changed_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model attendance_logs {
+  id                     Int                 @id @default(autoincrement())
+  user_id                Int
+  lab_id                 Int
+  date                   DateTime            @db.Date
+  clock_in_time          DateTime?           @db.Time(6)
+  clock_out_time         DateTime?           @db.Time(6)
+  login_latitude         Float?
+  login_longitude        Float?
+  logout_latitude        Float?
+  logout_longitude       Float?
+  early_departure_reason String?
+  created_at             DateTime?           @db.Timestamp(6)
+  attendance_audits      attendance_audits[]
+  labs                   labs                @relation(fields: [lab_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users                  users               @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model enquiries {
+  id                  Int       @id @default(autoincrement())
+  tracking_number     String    @unique @db.VarChar(30)
+  student_name        String    @db.VarChar(120)
+  student_number      String    @db.VarChar(60)
+  category            String    @db.VarChar(120)
+  description         String
+  status              String    @db.VarChar(50)
+  resolution_note     String?
+  lab_id              Int
+  assigned_to         Int?
+  escalated           Boolean
+  created_at          DateTime? @db.Timestamp(6)
+  escalation_reason   String?
+  not_resolved_reason String?
+  assigned_by         Int?
+  closed_by           Int?
+  escalated_at        DateTime? @db.Timestamp(6)
+  assigned_at         DateTime? @db.Timestamp(6)
+  in_progress_at      DateTime? @db.Timestamp(6)
+  resolved_at         DateTime? @db.Timestamp(6)
+  closed_at           DateTime? @db.Timestamp(6)
+  users               users?    @relation(fields: [assigned_to], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  labs                labs      @relation(fields: [lab_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model labs {
+  id              Int               @id @default(autoincrement())
+  name            String            @db.VarChar(120)
+  province_id     Int
+  latitude        Float
+  longitude       Float
+  radius_meters   Float
+  assets          assets[]
+  attendance_logs attendance_logs[]
+  enquiries       enquiries[]
+  provinces       provinces         @relation(fields: [province_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  programmes      programmes[]
+  users           users[]
+  visitors        visitors[]
+}
+
+model programme_facilitators {
+  programme_id Int
+  user_id      Int
+  programmes   programmes @relation(fields: [programme_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users        users      @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([programme_id, user_id])
+}
+
+model programmes {
+  id                     Int                      @id @default(autoincrement())
+  title                  String                   @db.VarChar(200)
+  objective              String
+  target_audience        String                   @db.VarChar(200)
+  attendance_count       Int
+  activities_done        String
+  date                   DateTime                 @db.Date
+  start_time             DateTime                 @db.Time(6)
+  end_time               DateTime                 @db.Time(6)
+  lab_id                 Int
+  created_by             Int
+  created_at             DateTime?                @db.Timestamp(6)
+  programme_facilitators programme_facilitators[]
+  users                  users                    @relation(fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  labs                   labs                     @relation(fields: [lab_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model provinces {
+  id   Int    @id @default(autoincrement())
+  name String @unique @db.VarChar(120)
+  labs labs[]
+}
+
+model users {
+  id                     Int                      @id @default(autoincrement())
+  full_name              String                   @db.VarChar(120)
+  staff_number           String?                  @db.VarChar(8)
+  email                  String                   @unique @db.VarChar(120)
+  password_hash          String                   @db.VarChar(255)
+  role                   String                   @db.VarChar(50)
+  assigned_lab_id        Int?
+  active                 Boolean
+  activity_logs          activity_logs[]
+  announcements          announcements[]
+  assets                 assets[]
+  attendance_audits      attendance_audits[]
+  attendance_logs        attendance_logs[]
+  enquiries              enquiries[]
+  programme_facilitators programme_facilitators[]
+  programmes             programmes[]
+  labs                   labs?                    @relation(fields: [assigned_lab_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
