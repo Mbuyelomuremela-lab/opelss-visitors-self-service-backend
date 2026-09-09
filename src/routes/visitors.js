@@ -1,9 +1,8 @@
 import express from "express";
+import { logVisitor } from "../controllers/visitors.js";
 
 const router = express.Router();
 
-router.post("/", (req, res) => {
-  res.send("you have hit the visitor post url");
-});
+router.post("/", logVisitor);
 
 export default router;

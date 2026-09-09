@@ -1,13 +1,15 @@
 import prismClient from "./config/database.js";
 
-async function findLabId() {
-  const labId = await prismClient.labs.findFirst({
+async function findLabId(lab_name) {
+  const lab = await prismClient.labs.findFirst({
     where: {
-      name: "Shongwe Teacher Centre",
+      name: lab_name,
     },
   });
 
-  console.log(`Id: ${labId.id}`);
+  return lab.id;
 }
 
-findLabId();
+const id = await findLabId("Maphumulo Teacher Centre");
+
+console.log(id);
