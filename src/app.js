@@ -4,7 +4,7 @@ import cors from "cors";
 
 const app = express();
 
-const origins = ["http://localhost:5173"];
+const origins = ["http://localhost:5173","https://opelss-self-service.vercel.app"];
 
 app.use(
   cors({
