@@ -7,7 +7,7 @@ async function findLabId(lab_name) {
     },
   });
 
-  return lab.id;
+  return lab?.id ?? null;
 }
 
 export default findLabId;

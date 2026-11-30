@@ -8,15 +8,17 @@ datasource db {
 }
 
 model visitors {
-  id               Int      @id @default(autoincrement())
-  visitor_name     String   @db.VarChar(120)
-  category         String   @db.VarChar(100)
-  purpose          String
-  visit_date       DateTime @db.Date
-  lab_id           Int
-  student_number   String?  @db.VarChar(8)
-  cellphone_number String?  @db.VarChar(20)
-  labs             labs     @relation(fields: [lab_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  id                  Int      @id @default(autoincrement())
+  visitor_name        String   @db.VarChar(120)
+  category            String   @db.VarChar(100)
+  purpose             String
+  visit_date          DateTime @db.Date
+  lab_id              Int
+  student_number      String?  @db.VarChar(8)
+  cellphone_number    String?  @db.VarChar(20)
+  sace_number         String?  @db.VarChar(8)
+  id_number_encrypted String?  @db.VarChar(255)
+  labs                labs     @relation(fields: [lab_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
 model activity_logs {

@@ -128,7 +128,9 @@ exports.Prisma.VisitorsScalarFieldEnum = {
   visit_date: 'visit_date',
   lab_id: 'lab_id',
   student_number: 'student_number',
-  cellphone_number: 'cellphone_number'
+  cellphone_number: 'cellphone_number',
+  sace_number: 'sace_number',
+  id_number_encrypted: 'id_number_encrypted'
 };
 
 exports.Prisma.Activity_logsScalarFieldEnum = {
