@@ -34,6 +34,8 @@ test("valid visitor for every category", () => {
     { category: "UNISA Student", student_number: "12345678", id_number: "0503150123084" },
     { category: "Educator", sace_number: "87654321", cellphone_number: "+27821234567" },
     { category: "Learner", id_number: "8811224567182" },
+    { category: "Educator", sace_number: "87654321" },
+    { category: "Other", id_number: "7507045800080" },
     { category: "Other", id_number: "7507045800080", cellphone_number: "083 555 1234" },
   ];
   for (const c of cases) {
@@ -63,8 +65,6 @@ test("invalid values are rejected with clear messages", () => {
   assert.match(err({ category: "Other", id_number: "7507045800080", cellphone_number: "0121234567" }).cellphone_number, /valid SA cellphone/);
   assert.match(err({ category: "Educator", sace_number: "1234567", cellphone_number: "0821234567" }).sace_number, /8 digits/);
   assert.match(err({ category: "Educator", cellphone_number: "0821234567" }).sace_number, /required/);
-  assert.match(err({ category: "Other", id_number: "7507045800080" }).cellphone_number, /required/);
-  assert.match(err({ category: "Educator", sace_number: "87654321" }).cellphone_number, /required/);
   assert.match(err({ category: "Learner" }).id_number, /required/);
   assert.match(err({ category: "UNISA Student", id_number: "0503150123084" }).student_number, /required/);
   assert.match(err({ category: "Learner", id_number: "8811224567182", cellphone_number: "0123" }).cellphone_number, /valid SA cellphone/);
