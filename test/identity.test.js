@@ -84,6 +84,6 @@ test("ID encryption is byte-for-byte compatible with the main app (Python Fernet
   assert.equal(token, expected);
 });
 
-test("encryption refuses to run without SECRET_KEY", () => {
-  assert.throws(() => encryptIdNumber("9001015009086", undefined), /SECRET_KEY/);
+test("encryption refuses to run without VISITOR_ID_KEY", () => {
+  assert.throws(() => encryptIdNumber("9001015009086", undefined), /VISITOR_ID_KEY/);
 });

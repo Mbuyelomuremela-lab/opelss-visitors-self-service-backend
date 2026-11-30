@@ -1,6 +1,6 @@
 import findLabId from "../utilitis/vistors.js";
 import prismClient from "../config/database.js";
-import { SECRET_KEY } from "../config/constants.js";
+import { VISITOR_ID_KEY } from "../config/constants.js";
 import { encryptIdNumber, validateVisitor } from "../utilitis/identity.js";
 
 export async function logVisitor(req, res) {
@@ -36,7 +36,7 @@ export async function logVisitor(req, res) {
     const response = await prismClient.visitors.create({
       data: {
         ...fields,
-        id_number_encrypted: id_number ? encryptIdNumber(id_number, SECRET_KEY) : null,
+        id_number_encrypted: id_number ? encryptIdNumber(id_number, VISITOR_ID_KEY) : null,
         visit_date: new Date(dateString),
         lab_id,
       },

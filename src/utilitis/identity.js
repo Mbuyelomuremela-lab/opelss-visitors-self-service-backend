@@ -141,11 +141,11 @@ export function validateVisitor(body, today = sastToday()) {
 
 /**
  * Encrypt an SA ID number exactly like the main app (Python cryptography Fernet,
- * key = SHA-256("opelss-visitor-id-number:" + SECRET_KEY)), so the main app can
- * decrypt and display it. SECRET_KEY must match the main app's SECRET_KEY.
+ * key = SHA-256("opelss-visitor-id-number:" + key)), so the main app can decrypt
+ * and display it. The key must match the main app's VISITOR_ID_KEY.
  */
 export function encryptIdNumber(idNumber, secretKey, { now = Date.now(), iv } = {}) {
-  if (!secretKey) throw new Error("SECRET_KEY is not set; cannot store ID numbers.");
+  if (!secretKey) throw new Error("VISITOR_ID_KEY is not set; cannot store ID numbers.");
   const key = crypto
     .createHash("sha256")
     .update(Buffer.concat([Buffer.from("opelss-visitor-id-number:"), Buffer.from(secretKey, "utf8")]))
