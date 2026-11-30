@@ -4,8 +4,7 @@ import crypto from "node:crypto";
 
 export const CATEGORIES = ["UNISA Student", "Educator", "Learner", "Other"];
 
-// Categories where a cellphone number may be left blank (still validated if given).
-export const CELLPHONE_OPTIONAL_CATEGORIES = new Set(["UNISA Student", "Learner"]);
+// A cellphone number is optional for every category (still validated if given).
 
 const SA_MOBILE_RE = /^(?:0|\+27)[6-8]\d{8}$/;
 
@@ -115,13 +114,9 @@ export function validateVisitor(body, today = sastToday()) {
     }
   }
 
-  if (cellphone) {
-    if (!SA_MOBILE_RE.test(cellphone)) {
-      errors.cellphone_number =
-        "Enter a valid SA cellphone number, e.g. 0821234567 or +27821234567.";
-    }
-  } else if (category && !CELLPHONE_OPTIONAL_CATEGORIES.has(category)) {
-    errors.cellphone_number = "Cellphone number is required.";
+  if (cellphone && !SA_MOBILE_RE.test(cellphone)) {
+    errors.cellphone_number =
+      "Enter a valid SA cellphone number, e.g. 0821234567 or +27821234567.";
   }
 
   if (Object.keys(errors).length) return { errors };
