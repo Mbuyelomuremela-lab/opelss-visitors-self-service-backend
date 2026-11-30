@@ -1,26 +1,26 @@
 import findLabId from "../utilitis/vistors.js";
 import prismClient from "../config/database.js";
+import { VISITOR_ID_KEY } from "../config/constants.js";
+import { encryptIdNumber, validateVisitor } from "../utilitis/identity.js";
 
 export async function logVisitor(req, res) {
   try {
-    const {
-      visitor_name,
-      category,
-      purpose,
-      student_number,
-      cellphone_number,
-      lab_name,
-    } = req.body;
+    const { errors, data } = validateVisitor(req.body ?? {});
+    if (errors) {
+      return res.status(400).json({
+        message: `Please fix: ${Object.values(errors).join(" ")}`,
+        errors,
+      });
+    }
+
     // get the lab id using the lab name
-    const lab_id = await findLabId(lab_name);
+    const lab_id = await findLabId(req.body.lab_name);
 
     if (!lab_id) {
       return res.status(404).json({
         message: "Lab not found",
       });
     }
-
-    //check if user has not registered for that day
 
     // YYYY-MM-dd
     const todayDate = new Date();
@@ -30,19 +30,18 @@ export async function logVisitor(req, res) {
 
     const dateString = `${year}-${month}-${day}`;
 
-    const data = {
-      visitor_name,
-      category,
-      purpose,
-      visit_date: new Date(dateString),
-      student_number: category === "UNISA Student" ? student_number : null,
-      cellphone_number: category !== "UNISA Student" ? cellphone_number : null,
-      lab_id,
-    };
+    const { id_number, ...fields } = data;
 
     //register the user
     const response = await prismClient.visitors.create({
-      data,
+      data: {
+        ...fields,
+        id_number_encrypted: id_number ? encryptIdNumber(id_number, VISITOR_ID_KEY) : null,
+        visit_date: new Date(dateString),
+        lab_id,
+      },
+      // never send the encrypted ID back to the browser
+      select: { id: true, visitor_name: true, category: true, visit_date: true },
     });
 
     res.status(201).json({ message: "successfully registered!", response });
@@ -59,9 +58,9 @@ export async function logVisitor(req, res) {
   "visitor_name": "Visitor 1",
   "category": "UNISA Student",
   "purpose": "Assistance with applications",
-  "visit_date": "2026-09-08",
-  "lab_id": 29,
+  "lab_name": "Maphumulo Teacher Centre",
   "student_number": "67788108",
+  "id_number": "0503150123084",
   "cellphone_number": ""
-  }         
+  }
   */

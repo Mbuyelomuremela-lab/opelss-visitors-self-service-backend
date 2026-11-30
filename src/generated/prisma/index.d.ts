@@ -2279,6 +2279,8 @@ export namespace Prisma {
     lab_id: number | null
     student_number: string | null
     cellphone_number: string | null
+    sace_number: string | null
+    id_number_encrypted: string | null
   }
 
   export type VisitorsMaxAggregateOutputType = {
@@ -2290,6 +2292,8 @@ export namespace Prisma {
     lab_id: number | null
     student_number: string | null
     cellphone_number: string | null
+    sace_number: string | null
+    id_number_encrypted: string | null
   }
 
   export type VisitorsCountAggregateOutputType = {
@@ -2301,6 +2305,8 @@ export namespace Prisma {
     lab_id: number
     student_number: number
     cellphone_number: number
+    sace_number: number
+    id_number_encrypted: number
     _all: number
   }
 
@@ -2324,6 +2330,8 @@ export namespace Prisma {
     lab_id?: true
     student_number?: true
     cellphone_number?: true
+    sace_number?: true
+    id_number_encrypted?: true
   }
 
   export type VisitorsMaxAggregateInputType = {
@@ -2335,6 +2343,8 @@ export namespace Prisma {
     lab_id?: true
     student_number?: true
     cellphone_number?: true
+    sace_number?: true
+    id_number_encrypted?: true
   }
 
   export type VisitorsCountAggregateInputType = {
@@ -2346,6 +2356,8 @@ export namespace Prisma {
     lab_id?: true
     student_number?: true
     cellphone_number?: true
+    sace_number?: true
+    id_number_encrypted?: true
     _all?: true
   }
 
@@ -2444,6 +2456,8 @@ export namespace Prisma {
     lab_id: number
     student_number: string | null
     cellphone_number: string | null
+    sace_number: string | null
+    id_number_encrypted: string | null
     _count: VisitorsCountAggregateOutputType | null
     _avg: VisitorsAvgAggregateOutputType | null
     _sum: VisitorsSumAggregateOutputType | null
@@ -2474,6 +2488,8 @@ export namespace Prisma {
     lab_id?: boolean
     student_number?: boolean
     cellphone_number?: boolean
+    sace_number?: boolean
+    id_number_encrypted?: boolean
     labs?: boolean | labsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["visitors"]>
 
@@ -2486,6 +2502,8 @@ export namespace Prisma {
     lab_id?: boolean
     student_number?: boolean
     cellphone_number?: boolean
+    sace_number?: boolean
+    id_number_encrypted?: boolean
     labs?: boolean | labsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["visitors"]>
 
@@ -2498,6 +2516,8 @@ export namespace Prisma {
     lab_id?: boolean
     student_number?: boolean
     cellphone_number?: boolean
+    sace_number?: boolean
+    id_number_encrypted?: boolean
     labs?: boolean | labsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["visitors"]>
 
@@ -2510,9 +2530,11 @@ export namespace Prisma {
     lab_id?: boolean
     student_number?: boolean
     cellphone_number?: boolean
+    sace_number?: boolean
+    id_number_encrypted?: boolean
   }
 
-  export type visitorsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "visitor_name" | "category" | "purpose" | "visit_date" | "lab_id" | "student_number" | "cellphone_number", ExtArgs["result"]["visitors"]>
+  export type visitorsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "visitor_name" | "category" | "purpose" | "visit_date" | "lab_id" | "student_number" | "cellphone_number" | "sace_number" | "id_number_encrypted", ExtArgs["result"]["visitors"]>
   export type visitorsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     labs?: boolean | labsDefaultArgs<ExtArgs>
   }
@@ -2537,6 +2559,8 @@ export namespace Prisma {
       lab_id: number
       student_number: string | null
       cellphone_number: string | null
+      sace_number: string | null
+      id_number_encrypted: string | null
     }, ExtArgs["result"]["visitors"]>
     composites: {}
   }
@@ -2969,6 +2993,8 @@ export namespace Prisma {
     readonly lab_id: FieldRef<"visitors", 'Int'>
     readonly student_number: FieldRef<"visitors", 'String'>
     readonly cellphone_number: FieldRef<"visitors", 'String'>
+    readonly sace_number: FieldRef<"visitors", 'String'>
+    readonly id_number_encrypted: FieldRef<"visitors", 'String'>
   }
     
 
@@ -17588,7 +17614,9 @@ export namespace Prisma {
     visit_date: 'visit_date',
     lab_id: 'lab_id',
     student_number: 'student_number',
-    cellphone_number: 'cellphone_number'
+    cellphone_number: 'cellphone_number',
+    sace_number: 'sace_number',
+    id_number_encrypted: 'id_number_encrypted'
   };
 
   export type VisitorsScalarFieldEnum = (typeof VisitorsScalarFieldEnum)[keyof typeof VisitorsScalarFieldEnum]
@@ -17898,6 +17926,8 @@ export namespace Prisma {
     lab_id?: IntFilter<"visitors"> | number
     student_number?: StringNullableFilter<"visitors"> | string | null
     cellphone_number?: StringNullableFilter<"visitors"> | string | null
+    sace_number?: StringNullableFilter<"visitors"> | string | null
+    id_number_encrypted?: StringNullableFilter<"visitors"> | string | null
     labs?: XOR<LabsScalarRelationFilter, labsWhereInput>
   }
 
@@ -17910,6 +17940,8 @@ export namespace Prisma {
     lab_id?: SortOrder
     student_number?: SortOrderInput | SortOrder
     cellphone_number?: SortOrderInput | SortOrder
+    sace_number?: SortOrderInput | SortOrder
+    id_number_encrypted?: SortOrderInput | SortOrder
     labs?: labsOrderByWithRelationInput
   }
 
@@ -17925,6 +17957,8 @@ export namespace Prisma {
     lab_id?: IntFilter<"visitors"> | number
     student_number?: StringNullableFilter<"visitors"> | string | null
     cellphone_number?: StringNullableFilter<"visitors"> | string | null
+    sace_number?: StringNullableFilter<"visitors"> | string | null
+    id_number_encrypted?: StringNullableFilter<"visitors"> | string | null
     labs?: XOR<LabsScalarRelationFilter, labsWhereInput>
   }, "id">
 
@@ -17937,6 +17971,8 @@ export namespace Prisma {
     lab_id?: SortOrder
     student_number?: SortOrderInput | SortOrder
     cellphone_number?: SortOrderInput | SortOrder
+    sace_number?: SortOrderInput | SortOrder
+    id_number_encrypted?: SortOrderInput | SortOrder
     _count?: visitorsCountOrderByAggregateInput
     _avg?: visitorsAvgOrderByAggregateInput
     _max?: visitorsMaxOrderByAggregateInput
@@ -17956,6 +17992,8 @@ export namespace Prisma {
     lab_id?: IntWithAggregatesFilter<"visitors"> | number
     student_number?: StringNullableWithAggregatesFilter<"visitors"> | string | null
     cellphone_number?: StringNullableWithAggregatesFilter<"visitors"> | string | null
+    sace_number?: StringNullableWithAggregatesFilter<"visitors"> | string | null
+    id_number_encrypted?: StringNullableWithAggregatesFilter<"visitors"> | string | null
   }
 
   export type activity_logsWhereInput = {
@@ -18881,6 +18919,8 @@ export namespace Prisma {
     visit_date: Date | string
     student_number?: string | null
     cellphone_number?: string | null
+    sace_number?: string | null
+    id_number_encrypted?: string | null
     labs: labsCreateNestedOneWithoutVisitorsInput
   }
 
@@ -18893,6 +18933,8 @@ export namespace Prisma {
     lab_id: number
     student_number?: string | null
     cellphone_number?: string | null
+    sace_number?: string | null
+    id_number_encrypted?: string | null
   }
 
   export type visitorsUpdateInput = {
@@ -18902,6 +18944,8 @@ export namespace Prisma {
     visit_date?: DateTimeFieldUpdateOperationsInput | Date | string
     student_number?: NullableStringFieldUpdateOperationsInput | string | null
     cellphone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    sace_number?: NullableStringFieldUpdateOperationsInput | string | null
+    id_number_encrypted?: NullableStringFieldUpdateOperationsInput | string | null
     labs?: labsUpdateOneRequiredWithoutVisitorsNestedInput
   }
 
@@ -18914,6 +18958,8 @@ export namespace Prisma {
     lab_id?: IntFieldUpdateOperationsInput | number
     student_number?: NullableStringFieldUpdateOperationsInput | string | null
     cellphone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    sace_number?: NullableStringFieldUpdateOperationsInput | string | null
+    id_number_encrypted?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type visitorsCreateManyInput = {
@@ -18925,6 +18971,8 @@ export namespace Prisma {
     lab_id: number
     student_number?: string | null
     cellphone_number?: string | null
+    sace_number?: string | null
+    id_number_encrypted?: string | null
   }
 
   export type visitorsUpdateManyMutationInput = {
@@ -18934,6 +18982,8 @@ export namespace Prisma {
     visit_date?: DateTimeFieldUpdateOperationsInput | Date | string
     student_number?: NullableStringFieldUpdateOperationsInput | string | null
     cellphone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    sace_number?: NullableStringFieldUpdateOperationsInput | string | null
+    id_number_encrypted?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type visitorsUncheckedUpdateManyInput = {
@@ -18945,6 +18995,8 @@ export namespace Prisma {
     lab_id?: IntFieldUpdateOperationsInput | number
     student_number?: NullableStringFieldUpdateOperationsInput | string | null
     cellphone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    sace_number?: NullableStringFieldUpdateOperationsInput | string | null
+    id_number_encrypted?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type activity_logsCreateInput = {
@@ -19951,6 +20003,8 @@ export namespace Prisma {
     lab_id?: SortOrder
     student_number?: SortOrder
     cellphone_number?: SortOrder
+    sace_number?: SortOrder
+    id_number_encrypted?: SortOrder
   }
 
   export type visitorsAvgOrderByAggregateInput = {
@@ -19967,6 +20021,8 @@ export namespace Prisma {
     lab_id?: SortOrder
     student_number?: SortOrder
     cellphone_number?: SortOrder
+    sace_number?: SortOrder
+    id_number_encrypted?: SortOrder
   }
 
   export type visitorsMinOrderByAggregateInput = {
@@ -19978,6 +20034,8 @@ export namespace Prisma {
     lab_id?: SortOrder
     student_number?: SortOrder
     cellphone_number?: SortOrder
+    sace_number?: SortOrder
+    id_number_encrypted?: SortOrder
   }
 
   export type visitorsSumOrderByAggregateInput = {
@@ -23307,6 +23365,8 @@ export namespace Prisma {
     visit_date: Date | string
     student_number?: string | null
     cellphone_number?: string | null
+    sace_number?: string | null
+    id_number_encrypted?: string | null
   }
 
   export type visitorsUncheckedCreateWithoutLabsInput = {
@@ -23317,6 +23377,8 @@ export namespace Prisma {
     visit_date: Date | string
     student_number?: string | null
     cellphone_number?: string | null
+    sace_number?: string | null
+    id_number_encrypted?: string | null
   }
 
   export type visitorsCreateOrConnectWithoutLabsInput = {
@@ -23548,6 +23610,8 @@ export namespace Prisma {
     lab_id?: IntFilter<"visitors"> | number
     student_number?: StringNullableFilter<"visitors"> | string | null
     cellphone_number?: StringNullableFilter<"visitors"> | string | null
+    sace_number?: StringNullableFilter<"visitors"> | string | null
+    id_number_encrypted?: StringNullableFilter<"visitors"> | string | null
   }
 
   export type programmesCreateWithoutProgramme_facilitatorsInput = {
@@ -24572,6 +24636,8 @@ export namespace Prisma {
     visit_date: Date | string
     student_number?: string | null
     cellphone_number?: string | null
+    sace_number?: string | null
+    id_number_encrypted?: string | null
   }
 
   export type assetsUpdateWithoutLabsInput = {
@@ -24809,6 +24875,8 @@ export namespace Prisma {
     visit_date?: DateTimeFieldUpdateOperationsInput | Date | string
     student_number?: NullableStringFieldUpdateOperationsInput | string | null
     cellphone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    sace_number?: NullableStringFieldUpdateOperationsInput | string | null
+    id_number_encrypted?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type visitorsUncheckedUpdateWithoutLabsInput = {
@@ -24819,6 +24887,8 @@ export namespace Prisma {
     visit_date?: DateTimeFieldUpdateOperationsInput | Date | string
     student_number?: NullableStringFieldUpdateOperationsInput | string | null
     cellphone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    sace_number?: NullableStringFieldUpdateOperationsInput | string | null
+    id_number_encrypted?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type visitorsUncheckedUpdateManyWithoutLabsInput = {
@@ -24829,6 +24899,8 @@ export namespace Prisma {
     visit_date?: DateTimeFieldUpdateOperationsInput | Date | string
     student_number?: NullableStringFieldUpdateOperationsInput | string | null
     cellphone_number?: NullableStringFieldUpdateOperationsInput | string | null
+    sace_number?: NullableStringFieldUpdateOperationsInput | string | null
+    id_number_encrypted?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type programme_facilitatorsCreateManyProgrammesInput = {
